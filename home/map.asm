@@ -92,7 +92,7 @@ GetMapSceneID::
 	ret
 
 LoadOverworldTilemapAndAttrmapPals::
-	call LoadOverworldTilemap
+	call LoadScaleAwareOverworldTilemap
 	call LoadOverworldAttrmapPals
 	ret
 
