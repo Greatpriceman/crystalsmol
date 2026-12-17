@@ -9,6 +9,7 @@
 	const STARTMENUITEM_EXIT     ; 6
 	const STARTMENUITEM_POKEGEAR ; 7
 	const STARTMENUITEM_QUIT     ; 8
+	const STARTMENUITEM_SIZE     ; 9
 
 StartMenu::
 	call ClearWindowData
@@ -185,6 +186,7 @@ StartMenu::
 	dw StartMenu_Exit,     .ExitString,     .ExitDesc
 	dw StartMenu_Pokegear, .PokegearString, .PokegearDesc
 	dw StartMenu_Quit,     .QuitString,     .QuitDesc
+	dw StartMenu_Size,     .SizeString,     .SizeDesc
 
 .PokedexString:  db "#DEX@"
 .PartyString:    db "#MON@"
@@ -195,6 +197,7 @@ StartMenu::
 .ExitString:     db "EXIT@"
 .PokegearString: db "<POKE>GEAR@"
 .QuitString:     db "QUIT@"
+.SizeString:     db "SIZE@"
 
 .PokedexDesc:
 	db   "#MON"
@@ -231,6 +234,10 @@ StartMenu::
 .QuitDesc:
 	db   "Quit and"
 	next "be judged.@"
+
+.SizeDesc:
+	db   "Change your"
+	next "physical size.@"
 
 .OpenMenu:
 	ld a, [wMenuSelection]
@@ -337,6 +344,8 @@ endr
 
 	ld a, STARTMENUITEM_OPTION
 	call .AppendMenuList
+	ld a, STARTMENUITEM_SIZE
+	call .AppendMenuList
 	ld a, STARTMENUITEM_EXIT
 	call .AppendMenuList
 	ld a, c
@@ -426,6 +435,23 @@ StartMenu_Quit:
 
 .StartMenuContestEndText:
 	text_far _StartMenuContestEndText
+	text_end
+
+StartMenu_Size:
+; Change the player's current physical scale. Available from the beginning.
+	call FadeToMenu
+	call CyclePlayerSize
+	call OpenText
+	ld hl, .SizeChangedText
+	call PrintText
+	call WaitButton
+	call CloseText
+	call CloseSubmenu
+	ld a, 0
+	ret
+
+.SizeChangedText:
+	text "Size changed to @"
 	text_end
 
 StartMenu_Save:
