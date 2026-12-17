@@ -2994,6 +2994,10 @@ wPlayerData::
 wPlayerSize:: db
 ; Logical camera magnification for the active player scale.
 wPlayerSizeCameraScale:: db
+wScaleWorldActive:: db
+wScaleWorldNPC:: db
+wScaleWorldReturnMapGroup:: db
+wScaleWorldReturnMapNumber:: db
 wPlayerID:: dw
 
 wPlayerName:: ds NAME_LENGTH
