@@ -440,7 +440,7 @@ StartMenu_Quit:
 StartMenu_Size:
 ; Change the player's current physical scale. Available from the beginning.
 	call FadeToMenu
-	call CyclePlayerSize
+	farcall CyclePlayerSize
 	call OpenText
 	ld hl, .SizeChangedText
 	call PrintText
