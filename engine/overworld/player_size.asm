@@ -11,7 +11,7 @@ InitializePlayerSize::
 ; Kept as a compatibility entry point for the existing CrystalSmol
 ; InitializeWorld call site. It now initializes the feature instead of
 ; silently forcing a particular scale.
-ShrinkPlayer::
+InitializePlayerSizeFromWorld::
 	jp InitializePlayerSize
 
 SetPlayerSize::
