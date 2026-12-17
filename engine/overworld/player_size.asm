@@ -5,6 +5,7 @@ InitializePlayerSize::
 	xor a
 	ld [wPlayerSize], a
 	call UpdatePlayerSizeCameraScale
+	call InitializeScaleWorldContext
 	ret
 
 ; Kept as a compatibility entry point for the existing CrystalSmol
