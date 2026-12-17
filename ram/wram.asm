@@ -2991,6 +2991,9 @@ wCrystalFlags::
 
 wGameData::
 wPlayerData::
+wPlayerSize:: db
+; Logical camera magnification for the active player scale.
+wPlayerSizeCameraScale:: db
 wPlayerID:: dw
 
 wPlayerName:: ds NAME_LENGTH
